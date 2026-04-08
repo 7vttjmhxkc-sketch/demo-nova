@@ -1,0 +1,335 @@
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+
+local RunService = game:GetService("RunService")
+local Players = game:GetService("Players")
+local localPlayer = Players.LocalPlayer
+local HttpService = game:GetService("HttpService")
+local Lighting = game:GetService("Lighting")
+local skyInstance = Lighting:FindFirstChildOfClass("Sky")
+local vu = game:GetService("VirtualUser")
+local repStorage = game:GetService("ReplicatedStorage")
+
+function updateconfig()
+    writefile("WindUI/Cresyx/values.json", HttpService:JSONEncode({
+        Skys = Skys,
+        WeaponSkins = WeaponSkins,
+        GearSkins = GearSkins,
+        CustomSounds = CustomSounds
+    }))
+end
+
+local function getDefaultConfig()
+    return {
+        Skys = {
+            ["Universe Thing"] = {
+                SkyboxBk = "rbxassetid://159454299",
+                SkyboxDn = "rbxassetid://159454296",
+                SkyboxFt = "rbxassetid://159454293",
+                SkyboxLf = "rbxassetid://159454286",
+                SkyboxRt = "rbxassetid://159454300",
+                SkyboxUp = "rbxassetid://159454288"
+            },
+            
+        },
+        WeaponSkins = {
+            Blood = { primary = "rbxassetid://122271132142798", secondary = "rbxassetid://87911546375139" }
+            
+        },
+        GearSkins = {
+            Galaxy = "rbxassetid://122271132142798"
+        },
+        CustomSounds = {
+            Minecraft = "rbxassetid://8766809464",
+            Simple = "rbxassetid://3748776946",
+            Bing = "rbxassetid://6607204501",
+            Skeet = "rbxassetid://5633695679",
+            Rust = "rbxassetid://1255040462",
+            Pick = "rbxassetid://1347140027",
+            Shine = "rbxassetid://5693220817",
+            Neverlose = "rbxassetid://8679627751",
+            Metal = "rbxassetid://8917041751",
+            Shield = "rbxassetid://140073271098075",
+            Headshot = "rbxassetid://2513174484",
+            Grrr = "rbxassetid://8603227350",
+            Rizz = "rbxassetid://89848519630209",
+            Mommy = "rbxassetid://90759147003294"
+        }
+    }
+end
+
+if not isfolder("Cresyx") then
+    makefolder("Cresyx")
+end
+
+local success, config = pcall(function()
+    if isfile("WindUI/Cresyx/values.json") then
+        return HttpService:JSONDecode(readfile("WindUI/Cresyx/values.json"))
+    end
+end)
+
+if not success or not config or not config.Skys or not config.WeaponSkins or not config.GearSkins or not config.CustomSounds then
+    config = getDefaultConfig()
+    updateconfig()
+end
+
+Skys = config.Skys
+WeaponSkins = config.WeaponSkins
+GearSkins = config.GearSkins
+CustomSounds = config.CustomSounds
+
+local Window = WindUI:CreateWindow({
+    Title = "sky nova demo",
+    Icon = "crown",
+    Author = "by cresyx and albo",
+    Folder = "Cresyx",
+    Resizable = false,
+})
+
+WindUI:AddTheme({
+    Name = "Cresyx",
+    Accent = WindUI:Gradient({
+        ["0"] = { Color = Color3.fromHex("#6d28d9"), Transparency = 0 },
+        ["100"] = { Color = Color3.fromHex("#1d4ed8"), Transparency = 0 }, 
+    }, { Rotation = 25 }),
+    Background = Color3.fromHex("#0a0303"),
+    BackgroundTransparency = 0,
+    Outline = Color3.fromHex("#ffffff"),
+    Text = Color3.fromHex("#f7f7ff"),
+    Placeholder = Color3.fromHex("#6a6aa8"),
+    Button = Color3.fromHex("#0c0a1c"),
+    Icon = Color3.fromHex("#8f88ff"),
+    Hover = Color3.fromHex("#151236"),
+    WindowBackground = WindUI:Gradient({
+        ["0"]   = { Color = Color3.fromHex("#0a0f2c"), Transparency = 0 },
+        ["100"] = { Color = Color3.fromHex("#03050f"), Transparency = 0 },
+    }, { Rotation = 45 }),
+    WindowShadow = Color3.fromHex("#000000"),
+    DialogBackground = Color3.fromHex("#000000"),
+    DialogBackgroundTransparency = 0,
+    DialogTitle = Color3.fromHex("#ffffff"),
+    DialogContent = Color3.fromHex("#d9d6ff"),
+    DialogIcon = Color3.fromHex("#a29bff"),
+    WindowTopbarButtonIcon = Color3.fromHex("#9f97ff"),
+    WindowTopbarTitle = Color3.fromHex("#ffffff"),
+    WindowTopbarAuthor = Color3.fromHex("#b7b2ff"),
+    WindowTopbarIcon = Color3.fromHex("#eaeaff"),
+    TabBackground = Color3.fromHex("#000000"),
+    TabTitle = Color3.fromHex("#e4e1ff"),
+    TabIcon = Color3.fromHex("#7f78ff"),
+    ElementBackground = Color3.fromHex("#000000"),
+    ElementTitle = Color3.fromHex("#ffffff"),
+    ElementDesc = Color3.fromHex("#9d97ff"),
+    ElementIcon = Color3.fromHex("#6f6bff"),
+    PopupBackground = Color3.fromHex("#0a0922"),
+    PopupBackgroundTransparency = 0,
+    PopupTitle = Color3.fromHex("#ffffff"),
+    PopupContent = Color3.fromHex("#d0ccff"),
+    PopupIcon = Color3.fromHex("#9f97ff"),
+    Toggle = WindUI:Gradient({
+        ["0"] = { Color = Color3.fromHex("#7c3aed"), Transparency = 0 },
+        ["100"] = { Color = Color3.fromHex("#2563eb"), Transparency = 0 },
+    }, { Rotation = 90 }),
+    ToggleBar = Color3.fromHex("#060514"),
+    Checkbox = Color3.fromHex("#1b173d"),
+    CheckboxIcon = Color3.fromHex("#f0f0ff"),
+    Slider = WindUI:Gradient({
+        ["0"] = { Color = Color3.fromHex("#5b21b6"), Transparency = 0 },
+        ["100"] = { Color = Color3.fromHex("#1e40af"), Transparency = 0 },
+    }, { Rotation = 0 }),
+    SliderThumb = Color3.fromHex("#ffffff"),
+})
+
+WindUI:SetTheme("Cresyx")
+Window:SetToggleKey(Enum.KeyCode.K)
+Window:DisableTopbarButtons({ "Fullscreen" })
+
+local firstclose = true
+Window:OnClose(function()
+    if firstclose then
+        WindUI:Notify({
+            Title = "Info",
+            Content = "Benutze 'K' um das UI zu öffnen",
+            Duration = 5,
+            Icon = "info",
+        })
+        firstclose = false
+    end
+end)
+
+info = Window:Tab({ Title = "Info", Icon = "info" })
+info:Select()
+
+info:Paragraph({
+    Title = "Über Cresyx",
+    Desc = "Kein Cheat – nur zur Verbesserung von EH und für Cosmetics.\n\nOffizieller Discord: discord.gg/D4ygAZdc",
+    Color = "Red",
+    Buttons = {
+        {
+            Icon = "link",
+            Title = "Cresyx Discord",
+            Callback = function()
+                if setclipboard then setclipboard("https://discord.gg/D4ygAZdc") end
+                WindUI:Notify({ Title = "Cresyx", Content = "Link kopiert!", Duration = 5 })
+            end,
+        }
+    }
+})
+
+-- ENVIRONMENT
+enviorment = Window:Tab({ Title = "Environment", Icon = "mountain-snow" })
+
+local skystate, currentsky, stdsky
+local skylist = {}
+local fullbrightState, fullbrightConnection, originalLighting
+local freezeTime = false
+local frozenTime = Lighting.ClockTime
+local timeConnection
+
+for name, _ in pairs(Skys) do table.insert(skylist, name) end
+
+local function updatesky()
+    if skystate and currentsky and Skys[currentsky] then
+        local data = Skys[currentsky]
+        if not stdsky then
+            stdsky = {}
+            for _, prop in pairs({"SkyboxBk", "SkyboxDn", "SkyboxFt", "SkyboxLf", "SkyboxRt", "SkyboxUp", "SunTextureId", "MoonTextureId"}) do
+                stdsky[prop] = skyInstance[prop]
+            end
+        end
+        for prop, value in pairs(data) do skyInstance[prop] = value end
+        if not skyconnection then
+            skyconnection = RunService.RenderStepped:Connect(function()
+                if skystate then skyInstance.SunTextureId = ""; skyInstance.MoonTextureId = "" end
+            end)
+        end
+    else
+        if stdsky then for prop, value in pairs(stdsky) do skyInstance[prop] = value end end
+        if skyconnection then skyconnection:Disconnect(); skyconnection = nil end
+    end
+end
+
+enviorment:Toggle({
+    Title = "Custom Sky",
+    Flag = "sky",
+    Callback = function(state) skystate = state; updatesky() end
+})
+
+Skyselector = enviorment:Dropdown({
+    Title = "Skys",
+    Values = skylist,
+    Multi = false,
+    Flag = "skydrop",
+    Callback = function(option) currentsky = option; updatesky() end
+})
+
+enviorment:Toggle({
+    Title = "FullBright",
+    Flag = "fullbright",
+    Callback = function(state)
+        fullbrightState = state
+        if state then
+            if not originalLighting then
+                originalLighting = { Brightness = Lighting.Brightness, GlobalShadows = Lighting.GlobalShadows, OutdoorAmbient = Lighting.OutdoorAmbient }
+            end
+            if not fullbrightConnection then
+                fullbrightConnection = RunService.RenderStepped:Connect(function()
+                    if fullbrightState then Lighting.Brightness = 1; Lighting.GlobalShadows = false; Lighting.OutdoorAmbient = Color3.fromRGB(255, 255, 255) end
+                end)
+            end
+        else
+            if fullbrightConnection then fullbrightConnection:Disconnect(); fullbrightConnection = nil end
+            if originalLighting then Lighting.Brightness = originalLighting.Brightness; Lighting.GlobalShadows = originalLighting.GlobalShadows; Lighting.OutdoorAmbient = originalLighting.OutdoorAmbient end
+        end
+    end
+})
+
+-- SKINS
+skins = Window:Tab({ Title = "Skins", Icon = "droplets" })
+
+local APPLY_ALL, ENABLED = false, false
+local COLOR = Color3.fromRGB(255,255,255)
+local underglows = {}
+
+skins:Toggle({
+    Title = "UNDERGLOW",
+    Desc = "Fahrzeug-Unterbodenbeleuchtung",
+    Callback = function(v) ENABLED = v; -- Hier müsste deine Apply-Funktion rein
+    end
+})
+
+skins:Colorpicker({
+    Title = "Farbe",
+    Default = COLOR,
+    Callback = function(v) COLOR = v end
+})
+
+-- CROSSHAIR REPARATUR (HIER WAR DAS PROBLEM)
+crosshair = Window:Tab({ Title = "Crosshair", Icon = "crosshair" })
+
+local crosshaircolor = Color3.new(1,1,1)
+local crosshairthickness = 2
+local crosshairlength = 16
+local crosshairgap = 2
+local usecrosshair = false
+local nofadecrosshair = false
+
+local cross
+for _, gui in pairs(localPlayer.PlayerGui:GetChildren()) do
+    local first = gui:GetChildren()[1]
+    if first then
+        local target = first:FindFirstChild("5")
+        if target and target:IsA("ImageLabel") and target.Image == "rbxassetid://285779644" then
+            cross = first; break
+        end
+    end
+end
+
+if cross then
+    local p1 = cross:FindFirstChild("1")
+    local p2 = cross:FindFirstChild("2")
+    local p3 = cross:FindFirstChild("3")
+    local p4 = cross:FindFirstChild("4")
+
+    RunService.RenderStepped:Connect(function(dt)
+        if not usecrosshair or not p1 then return end
+        
+        p1.BackgroundColor3 = crosshaircolor
+        p2.BackgroundColor3 = crosshaircolor
+        p3.BackgroundColor3 = crosshaircolor
+        p4.BackgroundColor3 = crosshaircolor
+
+        p1.Size = UDim2.new(0, crosshairthickness, 0, crosshairlength)
+        p2.Size = UDim2.new(0, crosshairlength, 0, crosshairthickness)
+        p3.Size = UDim2.new(0, crosshairthickness, 0, crosshairlength)
+        p4.Size = UDim2.new(0, crosshairlength, 0, crosshairthickness)
+
+        if nofadecrosshair then
+            p1.BackgroundTransparency = 0
+            p2.BackgroundTransparency = 0
+            p3.BackgroundTransparency = 0
+            p4.BackgroundTransparency = 0
+        end
+    end)
+end
+
+crosshair:Toggle({
+    Title = "Custom Crosshair aktivieren",
+    Callback = function(state) usecrosshair = state end
+})
+
+crosshair:Toggle({
+    Title = "No Fade",
+    Callback = function(state) nofadecrosshair = state end
+})
+
+crosshair:Slider({
+    Title = "Stärke",
+    Value = { Min = 1, Max = 10, Default = 2 },
+    Callback = function(v) crosshairthickness = v end
+})
+
+crosshair:Slider({
+    Title = "Länge",
+    Value = { Min = 1, Max = 50, Default = 16 },
+    Callback = function(v) crosshairlength = v end
+})
